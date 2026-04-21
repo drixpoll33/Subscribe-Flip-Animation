@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe Flip Animation</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:700" rel="stylesheet">
+    <style>
+        body{
+            margin: 0;
+            padding:0;
+            font-family: 'Roboto',sans-serif;
+            text-align: center;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #container{
+            color: #333;
+            text-transform: uppercase;
+            font-size:36px;
+            font-weight: bold;
+            display:block;
+            width:100%;
+        }
+        #flip{
+            height: 60px;
+            overflow:hidden;
+            display: inline-block;
+            vertical-align:middle;
+        }
+       #flip > div > div {
+        color:#fff;
+        padding:4px 20px;
+        height: 45px;
+        margin-bottom: 45px;
+        display: inline-block;
+        border-radius: 4px;
+    }
+
+    /*Anomation trigger*/
+    #flip div:first-child{
+        animation: show 6s linear infinite;
+    }
+
+    /*Color variations for each flip item*/
+    #flip div:nth-child(1) > div{
+        background: #ff0000; /*Youtube Red*/
+    }
+
+    #flip div:nth-child(2) > div{
+        background: #4ec7f3; /*Sky Blue*/
+    }
+
+    #flip div:nth-child(3) div{
+        background: #42c58a;/*Green*/
+    }
+
+
+    @keyframes show{
+        /*Showing "SUBSCRIBE"*/
+        0%{ margin-top: -270px;}
+        5%{ margin-top: -180px;}
+        33%{ margin-top: -180px;}
+
+        /*Showing "LIKE"*/
+        38%{ margin-top: -90px;}
+        66%{ margin-top: -90px;}
+
+        /*Showing "SHARE"*/
+        71%{ margin-top: 0px;}
+        99%{ margin-top: 0px;}
+
+        /*Reset*/
+        100%{ margin-top: -270px;}
+    }
+
+   p{
+    position: fixed;
+    width:100%;
+    bottom:30px;
+    font-size:14px;
+    color:#999;
+    letter-spacing:1px;
+}
+
+    /*Responsive scaling*/
+    @media (max-width:600px){
+        #container{font-size: 24px;}
+        #flip{height:45px;}
+        #flip > div > div { height: 35px; margin-bottom: 55px; padding:4px 10px;}
+    }
+    </style>
+</head>
+<body>
+    <div id="container">
+        please
+        <div id="flip">
+            <div>
+                <div>Subscribe</div>
+            </div>
+            <div>
+                <div>Like</div>
+            </div>
+            <div>
+                <div>Share</div>
+            </div>
+        </div>
+        To my Channel !
+    </div>
+
+    <p> Drxipoll</p>
+</body>
+</html>
